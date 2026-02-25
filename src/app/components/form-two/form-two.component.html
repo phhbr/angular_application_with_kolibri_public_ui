@@ -1,0 +1,254 @@
+<section id="form-two" class="form-section" aria-labelledby="form-two-title">
+  <div class="form-card">
+    <div class="form-header">
+      <h2 id="form-two-title" class="form-title">Customer Form 2</h2>
+      <p class="form-description">Alternative form with same address option</p>
+    </div>
+
+    <form [formGroup]="formTwo" (ngSubmit)="onSubmit()" novalidate>
+      <fieldset class="form-fieldset">
+        <legend class="fieldset-legend">Personal Information</legend>
+        
+        <div class="form-row">
+          <div class="form-col">
+            <kol-input-text
+              id="form2-firstName"
+              _label="First Name *"
+              [attr._value]="formTwo.get('firstName')?.value || ''"
+              _required="true"
+              _placeholder="Enter your first name"
+              _hint="Your given name"
+              [attr._touched]="formTwo.get('firstName')?.touched"
+              [attr._msg]="formTwo.get('firstName')?.invalid && formTwo.get('firstName')?.touched ? 
+                (formTwo.get('firstName')?.errors?.['required'] ? 'First name is required' :
+                 formTwo.get('firstName')?.errors?.['minlength'] ? 'First name must be at least 2 characters' :
+                 formTwo.get('firstName')?.errors?.['invalidName'] ? 'First name can only contain letters, spaces, hyphens, and apostrophes' : '') : ''"
+              (input)="formTwo.get('firstName')?.setValue($any($event.target).value)"
+              (blur)="formTwo.get('firstName')?.markAsTouched()"
+            ></kol-input-text>
+          </div>
+
+          <div class="form-col">
+            <kol-input-text
+              id="form2-lastName"
+              _label="Last Name *"
+              [attr._value]="formTwo.get('lastName')?.value || ''"
+              _required="true"
+              _placeholder="Enter your last name"
+              _hint="Your family name"
+              [attr._touched]="formTwo.get('lastName')?.touched"
+              [attr._msg]="formTwo.get('lastName')?.invalid && formTwo.get('lastName')?.touched ? 
+                (formTwo.get('lastName')?.errors?.['required'] ? 'Last name is required' :
+                 formTwo.get('lastName')?.errors?.['minlength'] ? 'Last name must be at least 2 characters' :
+                 formTwo.get('lastName')?.errors?.['invalidName'] ? 'Last name can only contain letters, spaces, hyphens, and apostrophes' : '') : ''"
+              (input)="formTwo.get('lastName')?.setValue($any($event.target).value)"
+              (blur)="formTwo.get('lastName')?.markAsTouched()"
+            ></kol-input-text>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-fieldset">
+        <legend class="fieldset-legend">Invoice Address</legend>
+        
+        <kol-input-text
+          id="form2-invoiceStreet"
+          _label="Street Address *"
+          [attr._value]="formTwo.get('invoiceStreet')?.value || ''"
+          _required="true"
+          _placeholder="123 Main Street"
+          _hint="Include street number and name"
+          [attr._touched]="formTwo.get('invoiceStreet')?.touched"
+          [attr._msg]="formTwo.get('invoiceStreet')?.invalid && formTwo.get('invoiceStreet')?.touched ? 
+            (formTwo.get('invoiceStreet')?.errors?.['required'] ? 'Street address is required' :
+             formTwo.get('invoiceStreet')?.errors?.['invalidStreetAddress'] ? 'Please enter a valid street address with number and street name' : '') : ''"
+          (input)="formTwo.get('invoiceStreet')?.setValue($any($event.target).value)"
+          (blur)="formTwo.get('invoiceStreet')?.markAsTouched()"
+        ></kol-input-text>
+
+        <div class="form-row">
+          <div class="form-col">
+            <kol-input-text
+              id="form2-invoiceCity"
+              _label="City *"
+              [attr._value]="formTwo.get('invoiceCity')?.value || ''"
+              _required="true"
+              _placeholder="New York"
+              [attr._touched]="formTwo.get('invoiceCity')?.touched"
+              [attr._msg]="formTwo.get('invoiceCity')?.invalid && formTwo.get('invoiceCity')?.touched ? 
+                (formTwo.get('invoiceCity')?.errors?.['required'] ? 'City is required' :
+                 formTwo.get('invoiceCity')?.errors?.['invalidCity'] ? 'Please enter a valid city name' : '') : ''"
+              (input)="formTwo.get('invoiceCity')?.setValue($any($event.target).value)"
+              (blur)="formTwo.get('invoiceCity')?.markAsTouched()"
+            ></kol-input-text>
+          </div>
+
+          <div class="form-col">
+            <kol-input-text
+              id="form2-invoiceState"
+              _label="State/Province *"
+              [attr._value]="formTwo.get('invoiceState')?.value || ''"
+              _required="true"
+              _placeholder="NY"
+              [attr._touched]="formTwo.get('invoiceState')?.touched"
+              [attr._msg]="formTwo.get('invoiceState')?.invalid && formTwo.get('invoiceState')?.touched ? 'State/Province is required' : ''"
+              (input)="formTwo.get('invoiceState')?.setValue($any($event.target).value)"
+              (blur)="formTwo.get('invoiceState')?.markAsTouched()"
+            ></kol-input-text>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <kol-input-text
+              id="form2-invoiceZipCode"
+              _label="ZIP/Postal Code *"
+              [attr._value]="formTwo.get('invoiceZipCode')?.value || ''"
+              _required="true"
+              _placeholder="10001"
+              [attr._touched]="formTwo.get('invoiceZipCode')?.touched"
+              [attr._msg]="formTwo.get('invoiceZipCode')?.invalid && formTwo.get('invoiceZipCode')?.touched ? 
+                (formTwo.get('invoiceZipCode')?.errors?.['required'] ? 'ZIP/Postal code is required' :
+                 formTwo.get('invoiceZipCode')?.errors?.['invalidZipCode'] ? 'Please enter a valid ZIP/postal code' : '') : ''"
+              (input)="formTwo.get('invoiceZipCode')?.setValue($any($event.target).value)"
+              (blur)="formTwo.get('invoiceZipCode')?.markAsTouched()"
+            ></kol-input-text>
+          </div>
+
+          <div class="form-col">
+            <kol-input-text
+              id="form2-invoiceCountry"
+              _label="Country *"
+              [attr._value]="formTwo.get('invoiceCountry')?.value || ''"
+              _required="true"
+              _placeholder="United States"
+              [attr._touched]="formTwo.get('invoiceCountry')?.touched"
+              [attr._msg]="formTwo.get('invoiceCountry')?.invalid && formTwo.get('invoiceCountry')?.touched ? 'Country is required' : ''"
+              (input)="formTwo.get('invoiceCountry')?.setValue($any($event.target).value)"
+              (blur)="formTwo.get('invoiceCountry')?.markAsTouched()"
+            ></kol-input-text>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-fieldset">
+        <legend class="fieldset-legend">Shipping Address</legend>
+        
+        <div class="checkbox-wrapper">
+          <kol-input-checkbox
+            id="form2-sameAsInvoice"
+            _label="Shipping address is the same as invoice address"
+            [attr._checked]="sameAsInvoice"
+            (change)="onSameAsInvoiceChange($event)"
+          ></kol-input-checkbox>
+        </div>
+
+        <kol-input-text
+          id="form2-shippingStreet"
+          _label="Street Address *"
+          [attr._value]="formTwo.get('shippingStreet')?.value || ''"
+          _required="true"
+          _placeholder="456 Oak Avenue"
+          _hint="Include street number and name"
+          [attr._disabled]="sameAsInvoice"
+          [attr._touched]="formTwo.get('shippingStreet')?.touched"
+          [attr._msg]="formTwo.get('shippingStreet')?.invalid && formTwo.get('shippingStreet')?.touched && !sameAsInvoice ? 
+            (formTwo.get('shippingStreet')?.errors?.['required'] ? 'Street address is required' :
+             formTwo.get('shippingStreet')?.errors?.['invalidStreetAddress'] ? 'Please enter a valid street address with number and street name' : '') : ''"
+          (input)="formTwo.get('shippingStreet')?.setValue($any($event.target).value)"
+          (blur)="formTwo.get('shippingStreet')?.markAsTouched()"
+        ></kol-input-text>
+
+        <div class="form-row">
+          <div class="form-col">
+            <kol-input-text
+              id="form2-shippingCity"
+              _label="City *"
+              [attr._value]="formTwo.get('shippingCity')?.value || ''"
+              _required="true"
+              _placeholder="Los Angeles"
+              [attr._disabled]="sameAsInvoice"
+              [attr._touched]="formTwo.get('shippingCity')?.touched"
+              [attr._msg]="formTwo.get('shippingCity')?.invalid && formTwo.get('shippingCity')?.touched && !sameAsInvoice ? 
+                (formTwo.get('shippingCity')?.errors?.['required'] ? 'City is required' :
+                 formTwo.get('shippingCity')?.errors?.['invalidCity'] ? 'Please enter a valid city name' : '') : ''"
+              (input)="formTwo.get('shippingCity')?.setValue($any($event.target).value)"
+              (blur)="formTwo.get('shippingCity')?.markAsTouched()"
+            ></kol-input-text>
+          </div>
+
+          <div class="form-col">
+            <kol-input-text
+              id="form2-shippingState"
+              _label="State/Province *"
+              [attr._value]="formTwo.get('shippingState')?.value || ''"
+              _required="true"
+              _placeholder="CA"
+              [attr._disabled]="sameAsInvoice"
+              [attr._touched]="formTwo.get('shippingState')?.touched"
+              [attr._msg]="formTwo.get('shippingState')?.invalid && formTwo.get('shippingState')?.touched && !sameAsInvoice ? 'State/Province is required' : ''"
+              (input)="formTwo.get('shippingState')?.setValue($any($event.target).value)"
+              (blur)="formTwo.get('shippingState')?.markAsTouched()"
+            ></kol-input-text>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <kol-input-text
+              id="form2-shippingZipCode"
+              _label="ZIP/Postal Code *"
+              [attr._value]="formTwo.get('shippingZipCode')?.value || ''"
+              _required="true"
+              _placeholder="90001"
+              [attr._disabled]="sameAsInvoice"
+              [attr._touched]="formTwo.get('shippingZipCode')?.touched"
+              [attr._msg]="formTwo.get('shippingZipCode')?.invalid && formTwo.get('shippingZipCode')?.touched && !sameAsInvoice ? 
+                (formTwo.get('shippingZipCode')?.errors?.['required'] ? 'ZIP/Postal code is required' :
+                 formTwo.get('shippingZipCode')?.errors?.['invalidZipCode'] ? 'Please enter a valid ZIP/postal code' : '') : ''"
+              (input)="formTwo.get('shippingZipCode')?.setValue($any($event.target).value)"
+              (blur)="formTwo.get('shippingZipCode')?.markAsTouched()"
+            ></kol-input-text>
+          </div>
+
+          <div class="form-col">
+            <kol-input-text
+              id="form2-shippingCountry"
+              _label="Country *"
+              [attr._value]="formTwo.get('shippingCountry')?.value || ''"
+              _required="true"
+              _placeholder="United States"
+              [attr._disabled]="sameAsInvoice"
+              [attr._touched]="formTwo.get('shippingCountry')?.touched"
+              [attr._msg]="formTwo.get('shippingCountry')?.invalid && formTwo.get('shippingCountry')?.touched && !sameAsInvoice ? 'Country is required' : ''"
+              (input)="formTwo.get('shippingCountry')?.setValue($any($event.target).value)"
+              (blur)="formTwo.get('shippingCountry')?.markAsTouched()"
+            ></kol-input-text>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <kol-button
+          _label="Reset Form"
+          _variant="secondary"
+          type="button"
+          (click)="onReset()"
+          aria-label="Reset form to initial state"
+        ></kol-button>
+        
+        <kol-button
+          _label="Submit Form 2"
+          _variant="primary"
+          type="submit"
+          aria-label="Submit customer form 2"
+        ></kol-button>
+      </div>
+    </form>
+
+    <div *ngIf="formData" class="success-message" role="status" aria-live="polite">
+      <h3>Form Submitted Successfully!</h3>
+      <p>Thank you, {{ formData.firstName }} {{ formData.lastName }}!</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+<div class="form-field">
+  <kol-input-text
+    [attr.id]="id"
+    [attr._label]="label + (required ? ' *' : '')"
+    [attr._value]="value"
+    [attr._placeholder]="placeholder"
+    [attr._required]="required"
+    [attr._disabled]="disabled"
+    [attr._type]="type"
+    [attr._hint]="hint"
+    [attr._touched]="touched"
+    [attr._msg]="showError ? getErrorMessage() : ''"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+  ></kol-input-text>
+</div>
